@@ -1,5 +1,6 @@
-python3 tools/wild_encounters/wild_encounters_to_header.py
+tools/scaninc/scaninc -M build/emerald/data/sound_data.d -g build/assets -I include -I "" data/sound_data.s
 tools/scaninc/scaninc -M build/emerald/data/mystery_gift.d -g build/assets -I include -I "" data/mystery_gift.s
+tools/scaninc/scaninc -M build/emerald/data/field_effect_scripts.d -g build/assets -I include -I "" data/field_effect_scripts.s
 tools/scaninc/scaninc -M build/emerald/data/contest_ai_scripts.d -g build/assets -I include -I "" data/contest_ai_scripts.s
 tools/scaninc/scaninc -M build/emerald/src/mini_printf.d -g build/assets -I include -I tools/agbcc/include src/mini_printf.c
 tools/scaninc/scaninc -M build/emerald/data/maps.d -g build/assets -I include -I "" data/maps.s
@@ -112,7 +113,7 @@ tools/scaninc/scaninc -M build/emerald/src/pokemon_size_record.d -g build/assets
 tools/scaninc/scaninc -M build/emerald/src/pokemon_jump.d -g build/assets -I include -I tools/agbcc/include src/pokemon_jump.c
 tools/scaninc/scaninc -M build/emerald/src/pokemon_icon.d -g build/assets -I include -I tools/agbcc/include src/pokemon_icon.c
 tools/scaninc/scaninc -M build/emerald/src/pokemon_animation.d -g build/assets -I include -I tools/agbcc/include src/pokemon_animation.c
-tools/scaninc/scaninc -M build/emerald/src/pokemon.d -g build/assets -I include -I tools/agbcc/include src/pokemon.c
+python3 tools/learnset_helpers/make_teachables.py tools/learnset_helpers/build
 tools/scaninc/scaninc -M build/emerald/src/pokedex_plus_hgss.d -g build/assets -I include -I tools/agbcc/include src/pokedex_plus_hgss.c
 tools/scaninc/scaninc -M build/emerald/src/pokedex_cry_screen.d -g build/assets -I include -I tools/agbcc/include src/pokedex_cry_screen.c
 tools/scaninc/scaninc -M build/emerald/src/pokedex_area_screen.d -g build/assets -I include -I tools/agbcc/include src/pokedex_area_screen.c
@@ -389,9 +390,11 @@ tools/scaninc/scaninc -M build/emerald/src/assertf.d -g build/assets -I include 
 tools/scaninc/scaninc -M build/emerald/src/apricorn_tree.d -g build/assets -I include -I tools/agbcc/include src/apricorn_tree.c
 tools/scaninc/scaninc -M build/emerald/src/apprentice.d -g build/assets -I include -I tools/agbcc/include src/apprentice.c
 tools/scaninc/scaninc -M build/emerald/src/AgbRfu_LinkManager.d -g build/assets -I include -I tools/agbcc/include src/AgbRfu_LinkManager.c
+tools/scaninc/scaninc -M build/emerald/src/pokemon.d -g build/assets -I include -I tools/agbcc/include src/pokemon.c
+tools/scaninc/scaninc -M build/emerald/src/move_relearner.d -g build/assets -I include -I tools/agbcc/include src/move_relearner.c
 /usr/lib/gcc/arm-none-eabi/13.2.1/cc1 -quiet <flags> -o build/emerald/src/AgbRfu_LinkManager.o src/AgbRfu_LinkManager.c
-/usr/lib/gcc/arm-none-eabi/13.2.1/cc1 -quiet <flags> -o build/emerald/src/apprentice.o src/apprentice.c
 /usr/lib/gcc/arm-none-eabi/13.2.1/cc1 -quiet <flags> -o build/emerald/src/apricorn_tree.o src/apricorn_tree.c
+/usr/lib/gcc/arm-none-eabi/13.2.1/cc1 -quiet <flags> -o build/emerald/src/apprentice.o src/apprentice.c
 /usr/lib/gcc/arm-none-eabi/13.2.1/cc1 -quiet <flags> -o build/emerald/src/assertf.o src/assertf.c
 /usr/lib/gcc/arm-none-eabi/13.2.1/cc1 -quiet <flags> -o build/emerald/src/bard_music.o src/bard_music.c
 /usr/lib/gcc/arm-none-eabi/13.2.1/cc1 -quiet <flags> -o build/emerald/src/battle_ai_field_statuses.o src/battle_ai_field_statuses.c
@@ -776,13 +779,15 @@ tools/preproc/preproc -s data/battle_scripts_1.s charmap.txt | arm-none-eabi-cpp
 tools/preproc/preproc -s data/battle_scripts_2.s charmap.txt | arm-none-eabi-cpp -iquote include -Wno-trigraphs -DMODERN=1 -DTESTING=0 -DEMERALD -std=gnu17 -I include - | tools/preproc/preproc -ie data/battle_scripts_2.s charmap.txt | arm-none-eabi-as -mcpu=arm7tdmi -march=armv4t -meabi=5 --defsym MODERN=1 --defsym EMERALD=1 -o build/emerald/data/battle_scripts_2.o
 tools/preproc/preproc -s data/contest_ai_scripts.s charmap.txt | arm-none-eabi-cpp -iquote include -Wno-trigraphs -DMODERN=1 -DTESTING=0 -DEMERALD -std=gnu17 -I include - | tools/preproc/preproc -ie data/contest_ai_scripts.s charmap.txt | arm-none-eabi-as -mcpu=arm7tdmi -march=armv4t -meabi=5 --defsym MODERN=1 --defsym EMERALD=1 -o build/emerald/data/contest_ai_scripts.o
 tools/preproc/preproc -s data/event_scripts.s charmap.txt | arm-none-eabi-cpp -iquote include -Wno-trigraphs -DMODERN=1 -DTESTING=0 -DEMERALD -std=gnu17 -I include - | tools/preproc/preproc -ie data/event_scripts.s charmap.txt | arm-none-eabi-as -mcpu=arm7tdmi -march=armv4t -meabi=5 --defsym MODERN=1 --defsym EMERALD=1 -o build/emerald/data/event_scripts.o
+tools/preproc/preproc -s data/field_effect_scripts.s charmap.txt | arm-none-eabi-cpp -iquote include -Wno-trigraphs -DMODERN=1 -DTESTING=0 -DEMERALD -std=gnu17 -I include - | tools/preproc/preproc -ie data/field_effect_scripts.s charmap.txt | arm-none-eabi-as -mcpu=arm7tdmi -march=armv4t -meabi=5 --defsym MODERN=1 --defsym EMERALD=1 -o build/emerald/data/field_effect_scripts.o
 tools/preproc/preproc -s data/map_events.s charmap.txt | arm-none-eabi-cpp -iquote include -Wno-trigraphs -DMODERN=1 -DTESTING=0 -DEMERALD -std=gnu17 -I include - | tools/preproc/preproc -ie data/map_events.s charmap.txt | arm-none-eabi-as -mcpu=arm7tdmi -march=armv4t -meabi=5 --defsym MODERN=1 --defsym EMERALD=1 -o build/emerald/data/map_events.o
 tools/preproc/preproc -s data/maps.s charmap.txt | arm-none-eabi-cpp -iquote include -Wno-trigraphs -DMODERN=1 -DTESTING=0 -DEMERALD -std=gnu17 -I include - | tools/preproc/preproc -ie data/maps.s charmap.txt | arm-none-eabi-as -mcpu=arm7tdmi -march=armv4t -meabi=5 --defsym MODERN=1 --defsym EMERALD=1 -o build/emerald/data/maps.o
 tools/preproc/preproc -s data/mystery_gift.s charmap.txt | arm-none-eabi-cpp -iquote include -Wno-trigraphs -DMODERN=1 -DTESTING=0 -DEMERALD -std=gnu17 -I include - | tools/preproc/preproc -ie data/mystery_gift.s charmap.txt | arm-none-eabi-as -mcpu=arm7tdmi -march=armv4t -meabi=5 --defsym MODERN=1 --defsym EMERALD=1 -o build/emerald/data/mystery_gift.o
+tools/preproc/preproc -s data/sound_data.s charmap.txt | arm-none-eabi-cpp -iquote include -Wno-trigraphs -DMODERN=1 -DTESTING=0 -DEMERALD -std=gnu17 -I include - | tools/preproc/preproc -ie data/sound_data.s charmap.txt | arm-none-eabi-as -mcpu=arm7tdmi -march=armv4t -meabi=5 --defsym MODERN=1 --defsym EMERALD=1 -o build/emerald/data/sound_data.o
 Memory region         Used Size  Region Size  %age Used
            EWRAM:      227000 B       256 KB     86.59%
            IWRAM:       27996 B        32 KB     85.44%
-             ROM:    27109276 B        32 MB     80.79%
+             ROM:    27090024 B        32 MB     80.73%
 cd build/emerald && arm-none-eabi-ld -Map ../../pokeemerald.map --print-memory-usage --gc-sections -T ../../ld_script_modern.ld -o ../../pokeemerald.elf <objs> <libs> | cat
 tools/gbafix/gbafix pokeemerald.elf -t"POKEMON EMER" -cBPEE -m01 -r0 --silent
 arm-none-eabi-objcopy -O binary pokeemerald.elf pokeemerald.gba
